@@ -1,0 +1,20 @@
+{
+  "transaction": {
+    "id": "txn-1745661000000",
+    "reference": "WF-1745661000000",
+    "phone": "0772001122",
+    "provider": "mtn",
+    "packageId": "pkg-1h",
+    "packageName": "1 Hour",
+    "amountUgx": 1000,
+    "status": "pending",
+    "createdAt": "2026-04-26T10:30:00.000Z",
+    "deviceId": "dev-apple-12"
+  },
+  "gateway": {
+    "provider": "mtn",
+    "status": "queued",
+    "checkoutRequestId": "mtn-WF-1745661000000",
+    "message": "Collection request queued with mobile money provider."
+  }
+}

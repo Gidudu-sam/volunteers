@@ -1,0 +1,113 @@
+openapi: 3.1.0
+info:
+  title: WiFiPay API
+  version: 1.0.0
+  description: REST API for WiFi hotspot billing, mobile money checkout, and automatic session activation.
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local development
+tags:
+  - name: Auth
+  - name: Packages
+  - name: Payments
+  - name: Sessions
+  - name: Transactions
+  - name: Dashboard
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate an admin user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated
+  /packages:
+    get:
+      tags: [Packages]
+      summary: List active hotspot packages
+      responses:
+        '200':
+          description: Package list
+  /payments/initiate:
+    post:
+      tags: [Payments]
+      summary: Initiate a mobile money collection request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInitiationRequest'
+      responses:
+        '201':
+          description: Payment queued
+  /payments/webhooks/{provider}:
+    post:
+      tags: [Payments]
+      summary: Receive gateway webhook callback
+      parameters:
+        - in: path
+          name: provider
+          required: true
+          schema:
+            type: string
+            enum: [mtn, airtel]
+      responses:
+        '200':
+          description: Webhook processed
+  /sessions:
+    get:
+      tags: [Sessions]
+      summary: List sessions
+      responses:
+        '200':
+          description: Session list
+  /transactions:
+    get:
+      tags: [Transactions]
+      summary: List transactions
+      responses:
+        '200':
+          description: Transaction list
+  /dashboard/summary:
+    get:
+      tags: [Dashboard]
+      summary: Get admin dashboard summary
+      responses:
+        '200':
+          description: Dashboard summary
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+    PaymentInitiationRequest:
+      type: object
+      required: [phone, packageId, provider, deviceId]
+      properties:
+        phone:
+          type: string
+        packageId:
+          type: string
+        provider:
+          type: string
+          enum: [mtn, airtel]
+        deviceId:
+          type: string
+        macAddress:
+          type: string
+        captiveToken:
+          type: string

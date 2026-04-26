@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 248 250 252;
+  --fg: 15 23 42;
+  --card: 255 255 255;
+  --border: 226 232 240;
+}
+
+.dark {
+  --bg: 2 6 23;
+  --fg: 241 245 249;
+  --card: 15 23 42;
+  --border: 30 41 59;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(var(--card), 0.84);
+  backdrop-filter: blur(18px);
+}
